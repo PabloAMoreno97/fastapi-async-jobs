@@ -58,21 +58,17 @@ class Settings(BaseSettings):
     @property
     def database_url_async(self) -> str:
         """Async SQLAlchemy URL for the FastAPI app."""
-        suffix = "" if self.postgres_host in {"localhost", "127.0.0.1"} else "?ssl=false"
         return (
             f"postgresql+asyncpg://{self.postgres_user}:{self.postgres_password}"
-            f"@{self.postgres_host}:{self.postgres_port}/{self.postgres_db}{suffix}"
+            f"@{self.postgres_host}:{self.postgres_port}/{self.postgres_db}"
         )
 
     @property
     def database_url_sync(self) -> str:
         """Sync SQLAlchemy URL for the Celery worker and Alembic."""
-        suffix = (
-            "" if self.postgres_host in {"localhost", "127.0.0.1"} else "?sslmode=disable"
-        )
         return (
             f"postgresql+psycopg2://{self.postgres_user}:{self.postgres_password}"
-            f"@{self.postgres_host}:{self.postgres_port}/{self.postgres_db}{suffix}"
+            f"@{self.postgres_host}:{self.postgres_port}/{self.postgres_db}"
         )
 
 

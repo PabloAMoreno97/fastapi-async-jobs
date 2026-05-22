@@ -70,7 +70,7 @@ async def delete_job(
     job_id: str,
     session: AsyncSession = Depends(get_async_session),
 ) -> None:
-    """Delete a job. Returns 409 if the job is currently running."""
+    """Delete a job. Running jobs are cancelled (status → cancelled); all other terminal states are hard-deleted."""
     service = JobService(session)
     try:
         await service.cancel_or_delete_job(job_id)

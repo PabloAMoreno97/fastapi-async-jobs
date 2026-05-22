@@ -10,6 +10,7 @@ from fastapi import APIRouter, Depends, WebSocket, WebSocketDisconnect
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from src.api.dependencies import get_async_session, get_redis
+from src.db.models.job import JobStatus
 from src.repositories.job_repo import JobRepository
 from src.worker.events import channel_for
 
@@ -52,6 +53,11 @@ async def job_websocket(
         "error_message": job.error_message,
     }
     await websocket.send_text(json.dumps(snapshot))
+
+    terminal = {JobStatus.DONE.value, JobStatus.FAILED.value, JobStatus.CANCELLED.value}
+    if (job.status.value if hasattr(job.status, "value") else job.status) in terminal:
+        await websocket.close()
+        return
 
     channel = channel_for(job_id)
 

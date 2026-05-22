@@ -96,6 +96,7 @@ def process_file_job(self, job_id: str, file_path: str, file_type: str) -> dict[
                         session,
                         job,
                         status=JobStatus.FAILED,
+                        progress=0,
                         error_message=str(exc),
                     )
         except Exception:  # noqa: BLE001

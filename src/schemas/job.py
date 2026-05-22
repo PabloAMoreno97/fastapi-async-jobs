@@ -25,7 +25,6 @@ class JobOut(BaseModel):
     status: str
     progress: int
     filename: str
-    file_path: str
     result_summary: dict[str, Any] | None = None
     error_message: str | None = None
     created_at: datetime | None = None
